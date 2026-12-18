@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Circle Back</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <section class="page" aria-label="Current page">
+        <div class="page-row">
+          <img class="favicon page-favicon" id="page-favicon" alt="" draggable="false" />
+          <div class="page-meta">
+            <div class="page-title" id="page-title">Loading…</div>
+            <div class="page-host" id="page-host"></div>
+          </div>
+        </div>
+        <div class="page-status" id="page-status" hidden>
+          <span class="page-status-icon" data-icon="clock"></span>
+          <span id="page-status-text"></span>
+        </div>
+        <input
+          class="note"
+          id="note"
+          type="text"
+          maxlength="280"
+          placeholder="Add a note (optional)"
+          aria-label="Note"
+          autocomplete="off"
+          spellcheck="true"
+        />
+      </section>
+
+      <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-header">
+          <h2 class="section-title" id="schedule-title">Remind me in</h2>
+          <span class="section-aside" id="preview" aria-live="polite"></span>
+        </div>
+        <div class="presets" id="presets" role="group" aria-labelledby="schedule-title"></div>
+
+        <div class="custom" id="custom" hidden>
+          <div class="custom-fields">
+            <label class="field">
+              <span class="field-label">Date</span>
+              <input type="date" id="custom-date" required />
+            </label>
+            <label class="field">
+              <span class="field-label">Time</span>
+              <input type="time" id="custom-time" required />
+            </label>
+          </div>
+          <div class="custom-footer">
+            <span class="custom-hint" id="custom-hint" aria-live="polite"></span>
+            <button class="btn btn-primary" id="custom-save" type="button">Set Reminder</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="unavailable" id="unavailable" hidden>
+        <span id="unavailable-text">Reminders aren’t available for this page.</span>
+      </section>
+
+      <section class="reminders" aria-labelledby="list-title">
+        <div class="section-header">
+          <h2 class="section-title" id="list-title">Reminders</h2>
+          <span class="section-aside" id="list-count"></span>
+        </div>
+        <ul class="list" id="list"></ul>
+        <div class="empty" id="empty" hidden>
+          <span class="empty-icon" data-icon="bell"></span>
+          <div class="empty-title">No reminders yet</div>
+          <div class="empty-text">Pick a time above and Circle Back will bring you back here when it’s time.</div>
+        </div>
+      </section>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </main>
+
+    <div class="hud" id="hud" role="status" aria-live="polite" hidden>
+      <span class="hud-check" data-icon="check"></span>
+      <span class="hud-title" id="hud-title">Reminder Set</span>
+      <span class="hud-text" id="hud-text"></span>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

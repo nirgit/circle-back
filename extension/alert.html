@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reminder – Circle Back</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/alert.css" />
+  </head>
+  <body>
+    <main class="alert" role="alertdialog" aria-labelledby="alert-heading" aria-describedby="cards">
+      <header class="alert-header">
+        <img class="app-icon" src="icons/icon-32.png" alt="" width="16" height="16" />
+        <h1 class="app-name" id="alert-heading">Time to circle back</h1>
+        <span class="alert-count" id="alert-count"></span>
+      </header>
+      <ul class="cards" id="cards"></ul>
+    </main>
+    <script type="module" src="alert.js"></script>
+  </body>
+</html>

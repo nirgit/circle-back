@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Circle Back – Tab Reminders",
+    "description": "Extension name shown in the Chrome Web Store and in chrome://extensions."
+  },
+  "extShortName": {
+    "message": "Circle Back",
+    "description": "Short extension name."
+  },
+  "extDescription": {
+    "message": "Busy right now? Get a gentle reminder to come back to any tab later — an article, a pull request, a chat — in one click.",
+    "description": "Extension description, max 132 characters."
+  },
+  "actionTitle": {
+    "message": "Remind me about this tab later",
+    "description": "Tooltip for the toolbar button."
+  },
+  "commandOpen": {
+    "message": "Remind me about the current tab",
+    "description": "Description of the keyboard shortcut that opens the popup."
+  }
+}

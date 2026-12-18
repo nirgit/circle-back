@@ -1,0 +1,72 @@
+import { hostnameOf } from './tabs.js';
+
+/** Tiny element builder: h('div', { class: 'x', onclick }, child, 'text'). */
+export function h(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value == null || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'dataset') Object.assign(node.dataset, value);
+    else if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2), value);
+    else if (key in node && typeof value !== 'string') node[key] = value;
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+/** SVG from a trusted, static markup string bundled with the extension. */
+export function svg(markup) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = markup.trim();
+  return tpl.content.firstElementChild;
+}
+
+export const ICONS = {
+  close:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
+  check:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  calendar:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  clock:
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4.75V8l2.25 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  bell:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L5 15.5v1h14v-1l-1.5-2.9V9A5.5 5.5 0 0 0 12 3.5z" fill="currentColor"/><path d="M9.8 18.5a2.3 2.3 0 0 0 4.4 0z" fill="currentColor"/></svg>',
+};
+
+const TILE_COLORS = ['#FF9500', '#FF2D55', '#AF52DE', '#5856D6', '#007AFF', '#32ADE6', '#30B0C7', '#34C759', '#A2845E'];
+
+/** The reminder's saved favicon, or a coloured letter tile when there is none. */
+export function faviconFor(reminder, className = 'favicon') {
+  if (reminder.icon) {
+    return h('img', { class: className, src: reminder.icon, alt: '', draggable: 'false' });
+  }
+  const host = hostnameOf(reminder.url) || reminder.title || '?';
+  const letter = (host.match(/[\p{L}\p{N}]/u)?.[0] ?? '?').toUpperCase();
+  let hash = 0;
+  for (const ch of host) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+  const tile = h('span', { class: `${className} monogram`, 'aria-hidden': 'true' }, letter);
+  tile.style.setProperty('--tile', TILE_COLORS[hash % TILE_COLORS.length]);
+  return tile;
+}
+
+/** Favicon for a live page, served from Chrome's favicon cache. */
+export function pageFaviconUrl(pageUrl, size = 32) {
+  const u = new URL(chrome.runtime.getURL('/_favicon/'));
+  u.searchParams.set('pageUrl', pageUrl);
+  u.searchParams.set('size', String(size));
+  return u.toString();
+}
+
+/** Send a command to the service worker; rejects with a readable message. */
+export async function send(type, payload = {}) {
+  const res = await chrome.runtime.sendMessage({ type, ...payload });
+  if (!res?.ok) throw new Error(res?.error || 'Something went wrong.');
+  return res.result;
+}
+
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
