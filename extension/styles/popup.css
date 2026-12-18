@@ -552,3 +552,80 @@ body.has-hud .popup {
   color: var(--label-2);
   font-variant-numeric: tabular-nums;
 }
+
+/* Clear all ---------------------------------------------------------- */
+
+.section-actions {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.link-button {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--blue);
+  border-radius: 4px;
+  transition: color 0.12s var(--ease);
+}
+
+.link-button:hover {
+  color: var(--red);
+}
+
+/* Confirmation alert (Apple-style) ------------------------------------ */
+
+.confirm {
+  width: 260px;
+  padding: 20px 16px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: var(--shadow-pop);
+  color: var(--label);
+  text-align: center;
+}
+
+.confirm[open] {
+  animation: hud-in 0.28s var(--spring);
+}
+
+.confirm::backdrop {
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(1.5px);
+}
+
+.confirm-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.confirm-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.confirm-title {
+  margin: 0 0 4px;
+  font: 600 14px/1.25 var(--font-display);
+}
+
+.confirm-text {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

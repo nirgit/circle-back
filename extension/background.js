@@ -180,6 +180,14 @@ async function removeReminder(id) {
   });
 }
 
+async function clearAllReminders() {
+  await mutate((list) => {
+    list.length = 0;
+  });
+  const alarms = await chrome.alarms.getAll();
+  await Promise.all(alarms.filter((a) => a.name.startsWith(ALARM_PREFIX)).map((a) => chrome.alarms.clear(a.name)));
+}
+
 async function findReminder(id) {
   const reminder = (await loadReminders()).find((r) => r.id === id);
   if (!reminder) throw new Error('This reminder no longer exists.');
@@ -350,6 +358,7 @@ chrome.runtime.onStartup.addListener(() => {
 const handlers = {
   create: (msg) => createReminder(msg),
   remove: (msg) => removeReminder(msg.id),
+  clearAll: () => clearAllReminders(),
   open: (msg) => openReminder(msg.id, { consume: Boolean(msg.consume) }),
   dismiss: (msg) => dismissReminder(msg.id),
   snooze: (msg) => snoozeReminder(msg.id, msg.ms),

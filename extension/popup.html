@@ -65,7 +65,10 @@
       <section class="reminders" aria-labelledby="list-title">
         <div class="section-header">
           <h2 class="section-title" id="list-title">Reminders</h2>
-          <span class="section-aside" id="list-count"></span>
+          <span class="section-actions">
+            <span class="section-aside" id="list-count"></span>
+            <button class="link-button" id="clear-all" type="button" hidden>Clear All</button>
+          </span>
         </div>
         <ul class="list" id="list"></ul>
         <div class="empty" id="empty" hidden>
@@ -77,6 +80,18 @@
 
       <p class="error" id="error" role="alert" hidden></p>
     </main>
+
+    <dialog class="confirm" id="confirm-clear" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <form method="dialog">
+        <span class="confirm-icon" data-icon="trash"></span>
+        <h2 class="confirm-title" id="confirm-title">Clear All Reminders?</h2>
+        <p class="confirm-text" id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button class="btn btn-secondary" value="cancel" autofocus>Cancel</button>
+          <button class="btn btn-destructive" value="confirm" id="confirm-clear-button">Clear All</button>
+        </div>
+      </form>
+    </dialog>
 
     <div class="hud" id="hud" role="status" aria-live="polite" hidden>
       <span class="hud-check" data-icon="check"></span>

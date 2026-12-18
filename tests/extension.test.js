@@ -223,6 +223,43 @@ describe('Circle Back', { timeout: 120000 }, () => {
     await b.page.close();
   });
 
+  test('"Clear All" asks first, and only removes everything once confirmed', async () => {
+    const a = await openSitePage('clear-one');
+    const b = await openSitePage('clear-two');
+    await app.send('create', { url: a.url, title: 'one', tabId: a.tabId, remindAt: Date.now() + 10 * MINUTE });
+    await app.send('create', { url: b.url, title: 'two', tabId: b.tabId, remindAt: Date.now() + 20 * MINUTE });
+
+    const popup = await app.context.newPage();
+    await popup.goto(app.ext(`popup.html?tab=${a.tabId}`));
+    const clearButton = popup.getByRole('button', { name: 'Clear All' });
+    const dialog = popup.getByRole('dialog', { name: 'Clear All Reminders?' });
+
+    // Cancel keeps everything; it is also the focused (default) button.
+    await clearButton.click();
+    await dialog.waitFor();
+    assert.match(await dialog.textContent(), /All 2 reminders will be removed\. This can’t be undone\./);
+    assert.equal(await popup.evaluate(() => document.activeElement.textContent), 'Cancel');
+    await popup.keyboard.press('Enter');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal((await app.reminders()).length, 2);
+
+    // Escape cancels too.
+    await clearButton.click();
+    await dialog.waitFor();
+    await popup.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal((await app.reminders()).length, 2);
+
+    // Confirming removes all reminders and their alarms.
+    await clearButton.click();
+    await dialog.getByRole('button', { name: 'Clear All' }).click();
+    await waitFor(async () => (await app.reminders()).length === 0, { message: 'all cleared' });
+    assert.equal((await app.worker.evaluate(() => chrome.alarms.getAll())).length, 0);
+    await popup.locator('#empty').waitFor();
+    assert.equal(await clearButton.isHidden(), true, 'button hidden when the list is empty');
+    for (const p of [popup, a.page, b.page]) await p.close();
+  });
+
   test('reminders are rebuilt after a restart, and missed ones fire', async () => {
     const target = await openSitePage('restart');
     await app.send('create', { url: target.url, title: 'later', remindAt: Date.now() + 60 * MINUTE });

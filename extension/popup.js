@@ -216,6 +216,7 @@ function renderList() {
   const dueCount = items.filter((r) => r.status === 'due').length;
 
   $('empty').hidden = items.length > 0;
+  $('clear-all').hidden = items.length === 0;
   $('list-count').textContent = items.length ? (dueCount ? `${dueCount} due · ${items.length} total` : `${items.length}`) : '';
 
   list.replaceChildren(
@@ -285,6 +286,27 @@ async function removeFromList(id, item) {
   }
 }
 
+/** Ask before removing everything; Cancel is the default button. */
+function confirmClearAll() {
+  const count = state.reminders.length;
+  if (!count) return;
+  const dialog = $('confirm-clear');
+  $('confirm-text').textContent =
+    count === 1
+      ? 'Your reminder will be removed. This can’t be undone.'
+      : `All ${count} reminders will be removed. This can’t be undone.`;
+  dialog.returnValue = '';
+  dialog.showModal();
+}
+
+async function clearAll() {
+  try {
+    await send('clearAll');
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
 async function refreshOpenUrls() {
   const tabs = await chrome.tabs.query({});
   state.openUrls = new Set(tabs.filter((t) => !t.incognito).map((t) => urlKey(t.url || t.pendingUrl)));
@@ -314,6 +336,16 @@ async function init() {
       }
     });
   }
+
+  $('clear-all').addEventListener('click', confirmClearAll);
+  const dialog = $('confirm-clear');
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'confirm') clearAll();
+  });
+  // Clicking the dimmed backdrop cancels, like a native sheet.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close('cancel');
+  });
 
   [state.tab, state.reminders] = await Promise.all([getTargetTab(), loadReminders(), refreshOpenUrls()]);
   renderPage();

@@ -170,6 +170,15 @@ svg {
   background: var(--fill-strong);
 }
 
+.btn-destructive {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-destructive:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
 .btn-large {
   min-height: 36px;
   font-size: 14px;
