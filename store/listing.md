@@ -11,7 +11,7 @@ Circle Back – Tab Reminders
 Busy right now? Get a gentle reminder to come back to any tab later — an article, a pull request, a chat — in one click.
 
 **Category**
-Productivity › Tools
+Productivity › Workflow & Planning
 
 **Language**
 English
@@ -33,7 +33,7 @@ When it's time, a small reminder appears on your screen:
 • Dismiss — hides the reminder but keeps it in your list for later.
 
 ALL YOUR REMINDERS IN ONE PLACE
-The popup lists everything that's due and coming up. Click any reminder to go to its page, or remove it with one click. A badge on the toolbar icon shows how many are due.
+The popup lists everything that's due and coming up. Click any reminder to go to its page, remove one with a click, or clear them all at once (with a confirmation, so nothing disappears by accident). A badge on the toolbar icon shows how many are due.
 
 MORE WAYS TO SAVE
 • Right-click any page or link → "Remind me about this page / link".
@@ -82,4 +82,20 @@ Circle Back lets the user schedule a reminder to return to a browser tab or link
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL**: link to `PRIVACY.md` in the public GitHub repository (for example `https://github.com/<you>/circle-back/blob/main/PRIVACY.md`).
+**Privacy policy URL**: must be publicly reachable. If the repository is public: `https://github.com/nirgit/circle-back/blob/main/PRIVACY.md`. If it stays private, publish the text of `PRIVACY.md` somewhere public (e.g. a public GitHub Gist) and use that link.
+
+## Test instructions tab (optional)
+
+```
+No account or login is needed.
+1. Open any website and click the Circle Back toolbar button.
+2. Click "5 min" (or choose Custom and pick a time 1–2 minutes from now).
+3. When the time comes, a small reminder window appears with Switch to Tab, Snooze and Dismiss.
+4. The toolbar popup lists all reminders; "Clear All" asks for confirmation before removing them.
+```
+
+## Distribution tab
+
+- Payments: Free of charge
+- Visibility: Public
+- Regions: All regions
