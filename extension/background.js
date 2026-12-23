@@ -1,4 +1,5 @@
-import { PRESETS, SNOOZE_MS, presetById } from './lib/presets.js';
+import { PRESETS, SNOOZE_MS, TOMORROW_ID, clockLabel, presetById, tomorrowAt } from './lib/presets.js';
+import { SETTINGS_KEY, loadSettings } from './lib/settings.js';
 import { STORAGE_KEY, loadReminders, mutate } from './lib/store.js';
 import { focusOrOpen, hostnameOf, isRemindable, sameUrl } from './lib/tabs.js';
 
@@ -284,7 +285,8 @@ async function reconcile() {
 
 const WEB_PATTERNS = ['http://*/*', 'https://*/*', 'file:///*'];
 
-function buildContextMenus() {
+async function buildContextMenus() {
+  const { morningTime } = await loadSettings();
   chrome.contextMenus.removeAll(() => {
     const parents = [
       { id: 'page', title: 'Remind me about this page', contexts: ['page'], documentUrlPatterns: WEB_PATTERNS },
@@ -300,15 +302,27 @@ function buildContextMenus() {
           contexts: parent.contexts,
         });
       }
+      chrome.contextMenus.create({
+        id: `${parent.id}:${TOMORROW_ID}`,
+        parentId: parent.id,
+        title: `Tomorrow at ${clockLabel(morningTime)}`,
+        contexts: parent.contexts,
+      });
     }
   });
 }
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const [kind, presetId] = String(info.menuItemId).split(':');
-  const preset = presetById(presetId);
-  if (!preset || tab?.incognito) return;
-  const remindAt = Date.now() + preset.ms;
+  if (tab?.incognito) return;
+  let remindAt;
+  if (presetId === TOMORROW_ID) {
+    remindAt = tomorrowAt((await loadSettings()).morningTime);
+  } else {
+    const preset = presetById(presetId);
+    if (!preset) return;
+    remindAt = Date.now() + preset.ms;
+  }
   try {
     if (kind === 'page' && tab) {
       await createReminder({ url: tab.url, title: tab.title, tabId: tab.id, remindAt });
@@ -344,6 +358,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes[STORAGE_KEY]) updateBadge(changes[STORAGE_KEY].newValue ?? []);
+  // Keep the "Tomorrow at …" menu item in step with the settings page.
+  if (area === 'local' && changes[SETTINGS_KEY]) buildContextMenus();
 });
 
 chrome.runtime.onInstalled.addListener(() => {

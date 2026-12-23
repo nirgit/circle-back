@@ -174,7 +174,7 @@ async function compose() {
         <h1>${title}</h1>
         <p>${text}</p>
       </div>
-      <img class="shot" src="${shotSrc}" style="width:${shotWidth}px">
+      <img class="shot" src="${shotSrc}" style="max-width:${shotWidth}px;max-height:740px;width:auto;height:auto">
     </div>`;
 
   const shots = [

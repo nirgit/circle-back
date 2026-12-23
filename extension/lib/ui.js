@@ -36,6 +36,12 @@ export const ICONS = {
     '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4.75V8l2.25 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   trash:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.75c0-.7.55-1.25 1.25-1.25h2.5c.7 0 1.25.55 1.25 1.25V6.5M6.5 6.5l.85 12.1c.08 1.1 1 1.9 2.1 1.9h5.1c1.1 0 2.02-.8 2.1-1.9l.85-12.1M10 10.5v6M14 10.5v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  gear:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6a1.75 1.75 0 0 1 3.4 0l.2.8a1.75 1.75 0 0 0 2.5 1.05l.72-.4a1.75 1.75 0 0 1 2.4 2.4l-.4.72a1.75 1.75 0 0 0 1.05 2.5l.8.2a1.75 1.75 0 0 1 0 3.4l-.8.2a1.75 1.75 0 0 0-1.05 2.5l.4.72a1.75 1.75 0 0 1-2.4 2.4l-.72-.4a1.75 1.75 0 0 0-2.5 1.05l-.2.8a1.75 1.75 0 0 1-3.4 0l-.2-.8a1.75 1.75 0 0 0-2.5-1.05l-.72.4a1.75 1.75 0 0 1-2.4-2.4l.4-.72a1.75 1.75 0 0 0-1.05-2.5l-.8-.2a1.75 1.75 0 0 1 0-3.4l.8-.2A1.75 1.75 0 0 0 5.08 7.45l-.4-.72a1.75 1.75 0 0 1 2.4-2.4l.72.4a1.75 1.75 0 0 0 2.5-1.05z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>',
+  sun:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  keyboard:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M6 9.75h.01M9.33 9.75h.01M12.67 9.75h.01M16 9.75h.01M6 12.75h.01M18 12.75h.01M8.5 15h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9.33 12.75h5.34" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0.01 2.67"/></svg>',
   bell:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L5 15.5v1h14v-1l-1.5-2.9V9A5.5 5.5 0 0 0 12 3.5z" fill="currentColor"/><path d="M9.8 18.5a2.3 2.3 0 0 0 4.4 0z" fill="currentColor"/></svg>',
 };

@@ -128,7 +128,7 @@ body {
 
 .presets {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -553,12 +553,33 @@ body.has-hud .popup {
   font-variant-numeric: tabular-nums;
 }
 
-/* Clear all ---------------------------------------------------------- */
+/* Header actions ---------------------------------------------------- */
 
 .section-actions {
   display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: -4px -2px -4px 0;
+  border-radius: 50%;
+  color: var(--label-2);
+  transition: background-color 0.12s var(--ease), color 0.12s var(--ease);
+}
+
+.icon-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-button:hover {
+  background: var(--fill);
+  color: var(--label);
 }
 
 .link-button {

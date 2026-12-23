@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: December 18, 2026_
+_Last updated: December 23, 2026_
 
 Circle Back is a browser extension that reminds you to return to web pages later. It is designed to work entirely inside your browser.
 
@@ -11,7 +11,8 @@ When you create a reminder, Circle Back saves the following **on your device onl
 - the page's address (URL) and title,
 - the page's small site icon (favicon),
 - the note you typed, if any,
-- the reminder time and its status (upcoming, due, dismissed).
+- the reminder time and its status (upcoming, due, dismissed),
+- your settings (the time used for "Tomorrow").
 
 This information is used only to show your reminders and to take you back to the page. It is removed when you remove the reminder, open it from the reminder window, or uninstall the extension.
 

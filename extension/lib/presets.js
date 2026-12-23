@@ -12,8 +12,28 @@ export const PRESETS = [
   { id: '24h', label: '24 hours', long: 'In 24 hours', ms: 24 * HOUR },
 ];
 
+/** The "tomorrow morning" choice; its time comes from settings. */
+export const TOMORROW_ID = 'tomorrow';
+
 export const SNOOZE_MS = 15 * MINUTE;
 
 export function presetById(id) {
   return PRESETS.find((p) => p.id === id) ?? null;
+}
+
+/** Timestamp for tomorrow (next calendar day) at "HH:MM", local time. */
+export function tomorrowAt(time, now = Date.now()) {
+  const [h, m] = time.split(':').map(Number);
+  const d = new Date(now);
+  d.setDate(d.getDate() + 1);
+  d.setHours(h, m, 0, 0);
+  return d.getTime();
+}
+
+/** Short clock label for "HH:MM": "9 AM", "8:30 AM" (or "09:00" in 24-hour locales). */
+export function clockLabel(time) {
+  const [h, m] = time.split(':').map(Number);
+  const d = new Date(2000, 0, 1, h, m);
+  const opts = m === 0 ? { hour: 'numeric' } : { hour: 'numeric', minute: '2-digit' };
+  return new Intl.DateTimeFormat(undefined, opts).format(d);
 }

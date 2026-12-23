@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
   "description": "__MSG_extDescription__",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "icons": {
@@ -24,7 +24,17 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["alarms", "storage", "tabs", "contextMenus", "favicon"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "contextMenus",
+    "favicon"
+  ],
   "commands": {
     "_execute_action": {
       "suggested_key": {

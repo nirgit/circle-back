@@ -24,7 +24,7 @@ Busy right now, but don't want to forget that tab?
 Circle Back reminds you to come back to any page at the right moment — an interesting article, an unfinished AI chat, a pull request waiting for your review, a form you need to finish, or anything else you want to get back to.
 
 ONE CLICK TO SCHEDULE
-Click the Circle Back button and choose when: 5 min, 15 min, 30 min, 1 hour, 4 hours, 12 hours, 24 hours — or pick an exact date and time. Add an optional note so you remember why.
+Click the Circle Back button and choose when: 5 min, 15 min, 30 min, 1 hour, 4 hours, 12 hours, 24 hours, tomorrow morning — or pick an exact date and time. Add an optional note so you remember why. Prefer 8:30 to 9 for "tomorrow morning"? Change it in Settings.
 
 A GENTLE NUDGE, RIGHT ON TIME
 When it's time, a small reminder appears on your screen:
@@ -92,6 +92,7 @@ No account or login is needed.
 2. Click "5 min" (or choose Custom and pick a time 1–2 minutes from now).
 3. When the time comes, a small reminder window appears with Switch to Tab, Snooze and Dismiss.
 4. The toolbar popup lists all reminders; "Clear All" asks for confirmation before removing them.
+5. The gear button in the popup opens Settings, where the "Tomorrow" time can be changed.
 ```
 
 ## Distribution tab

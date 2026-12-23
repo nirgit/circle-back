@@ -1,4 +1,5 @@
-import { PRESETS } from './lib/presets.js';
+import { PRESETS, clockLabel, tomorrowAt } from './lib/presets.js';
+import { DEFAULT_SETTINGS, SETTINGS_KEY, loadSettings } from './lib/settings.js';
 import { STORAGE_KEY, loadReminders, sortForDisplay } from './lib/store.js';
 import { hostnameOf, isRemindable, sameUrl, urlKey } from './lib/tabs.js';
 import { formatRelative, formatWhen, fromInputs, toDateInput, toTimeInput } from './lib/time.js';
@@ -12,6 +13,7 @@ const state = {
   tab: null,
   reminders: [],
   openUrls: new Set(),
+  settings: { ...DEFAULT_SETTINGS },
   busy: false,
 };
 
@@ -79,29 +81,44 @@ function splitLabel(label) {
   return { value, unit: rest.join(' ') };
 }
 
+/** A preset tile; `when()` gives the reminder time at the moment of use. */
+function presetTile({ label, value, unit, when, id }) {
+  const button = h(
+    'button',
+    {
+      class: 'preset',
+      type: 'button',
+      id,
+      'aria-label': label,
+      onclick: () => schedule(when(), button),
+    },
+    h('span', { class: 'preset-value' }, value),
+    h('span', { class: 'preset-unit' }, unit),
+  );
+  const show = () => ($('preview').textContent = `→ ${formatWhen(when())}`);
+  button.addEventListener('mouseenter', show);
+  button.addEventListener('focus', show);
+  button.addEventListener('mouseleave', clearPreview);
+  button.addEventListener('blur', clearPreview);
+  return button;
+}
+
 function renderPresets() {
   const container = $('presets');
   for (const preset of PRESETS) {
     const { value, unit } = splitLabel(preset.label);
-    const button = h(
-      'button',
-      {
-        class: 'preset',
-        type: 'button',
-        'aria-label': preset.long,
-        dataset: { ms: String(preset.ms) },
-        onclick: () => schedule(Date.now() + preset.ms, button),
-      },
-      h('span', { class: 'preset-value' }, value),
-      h('span', { class: 'preset-unit' }, unit),
-    );
-    const show = () => ($('preview').textContent = `→ ${formatWhen(Date.now() + preset.ms)}`);
-    button.addEventListener('mouseenter', show);
-    button.addEventListener('focus', show);
-    button.addEventListener('mouseleave', clearPreview);
-    button.addEventListener('blur', clearPreview);
-    container.append(button);
+    container.append(presetTile({ label: preset.long, value, unit, when: () => Date.now() + preset.ms }));
   }
+
+  container.append(
+    presetTile({
+      id: 'preset-tomorrow',
+      label: `Tomorrow at ${clockLabel(state.settings.morningTime)}`,
+      value: clockLabel(state.settings.morningTime),
+      unit: 'tomorrow',
+      when: () => tomorrowAt(state.settings.morningTime),
+    }),
+  );
 
   const custom = h(
     'button',
@@ -322,8 +339,19 @@ async function refresh() {
 /* Start                                                               */
 /* ------------------------------------------------------------------ */
 
+/** Keep the "tomorrow" tile in step with the settings page. */
+function updateTomorrowTile() {
+  const tile = $('preset-tomorrow');
+  if (!tile) return;
+  const label = clockLabel(state.settings.morningTime);
+  tile.querySelector('.preset-value').textContent = label;
+  tile.setAttribute('aria-label', `Tomorrow at ${label}`);
+}
+
 async function init() {
+  state.settings = await loadSettings();
   renderPresets();
+  $('open-settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('custom-date').addEventListener('input', updateCustomHint);
   $('custom-time').addEventListener('input', updateCustomHint);
   $('custom-save').addEventListener('click', () => {
@@ -355,6 +383,12 @@ async function init() {
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes[STORAGE_KEY]) refresh();
+    if (area === 'local' && changes[SETTINGS_KEY]) {
+      loadSettings().then((settings) => {
+        state.settings = settings;
+        updateTomorrowTile();
+      });
+    }
   });
   setInterval(() => {
     renderList();

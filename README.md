@@ -15,13 +15,14 @@ An article worth reading, a Claude chat you haven't finished, a pull request wai
 
 ## Features
 
-- **One-click scheduling** — 5 min, 15 min, 30 min, 1 hour, 4 hours, 12 hours, 24 hours, or **Custom** (any date and time).
+- **One-click scheduling** — 5 min, 15 min, 30 min, 1 hour, 4 hours, 12 hours, 24 hours, **Tomorrow at 9 AM**, or **Custom** (any date and time).
 - **Optional note** — remember *why* you wanted to come back.
 - **A small reminder on screen** when it's due, with:
   - **Switch to Tab** — jumps to the original tab if it's still open, or **Open in New Tab** if you closed it. The reminder is then done and leaves the list.
   - **Snooze 15 min** — reminds you again later.
   - **Dismiss** — closes the reminder but keeps it in your list, so you can get to it whenever you like.
-- **Reminder list** in the toolbar popup — click any item to go to its page (it stays in the list), or use the **×** button to remove it.
+- **Reminder list** in the toolbar popup — click any item to go to its page (it stays in the list), use the **×** button to remove it, or **Clear All** (asks for confirmation first).
+- **Settings** — change the "Tomorrow" time (e.g. 8:30 AM) from the ⚙︎ button in the popup, or right-click the toolbar icon → Options.
 - **Badge** on the toolbar icon showing how many reminders are due.
 - **Right-click menu** — "Remind me about this page" or "…this link", with the quick time choices.
 - **Keyboard shortcut** — <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (<kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>L</kbd> on Mac) opens the popup. Change it at `chrome://extensions/shortcuts`.
@@ -46,6 +47,7 @@ extension/            The extension itself (this folder is what gets zipped)
   background.js       Service worker: alarms, reminder window, badge, context menu
   popup.html/js       Toolbar popup: schedule the current tab, list of reminders
   alert.html/js       The small reminder window shown when a reminder is due
+  options.html/js     Settings page ("Tomorrow" time, keyboard shortcut)
   lib/                Shared modules (storage, tabs, time formatting, UI helpers)
   styles/             Design tokens (base.css) and per-page styles
   _locales/en/        Store name and description

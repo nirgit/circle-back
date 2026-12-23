@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Circle Back Settings</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/options.css" />
+  </head>
+  <body>
+    <main class="settings">
+      <header class="settings-header">
+        <img class="settings-icon" src="icons/icon-128.png" alt="" width="64" height="64" />
+        <h1 class="settings-title">Circle Back</h1>
+        <p class="settings-subtitle">Settings</p>
+      </header>
+
+      <section class="group" aria-labelledby="reminders-title">
+        <h2 class="group-title" id="reminders-title">Quick choices</h2>
+        <div class="card">
+          <label class="row" for="morning-time">
+            <span class="row-icon" style="--tile: #ff9500" data-icon="sun"></span>
+            <span class="row-text">
+              <span class="row-title">Tomorrow morning</span>
+              <span class="row-sub">The time used by the “Tomorrow” choice</span>
+            </span>
+            <input class="time-input" type="time" id="morning-time" required />
+          </label>
+        </div>
+        <p class="group-footer" aria-live="polite">
+          <span class="saved" id="saved" hidden><span data-icon="check"></span>Saved</span>
+          <span id="morning-preview"></span>
+        </p>
+      </section>
+
+      <section class="group" aria-labelledby="keyboard-title">
+        <h2 class="group-title" id="keyboard-title">Keyboard</h2>
+        <div class="card">
+          <div class="row">
+            <span class="row-icon" style="--tile: #8e8e93" data-icon="keyboard"></span>
+            <span class="row-text">
+              <span class="row-title">Open Circle Back</span>
+              <span class="row-sub" id="shortcut">Not set</span>
+            </span>
+            <button class="btn btn-secondary" id="change-shortcut" type="button">Change…</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="settings-footer">
+        <p>Your reminders and settings are stored only on this device.</p>
+        <p id="version"></p>
+      </footer>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

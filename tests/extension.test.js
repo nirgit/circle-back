@@ -50,7 +50,7 @@ describe('Circle Back', { timeout: 120000 }, () => {
     await popup.goto(app.ext(`popup.html?tab=${target.tabId}`));
 
     await assert.doesNotReject(popup.getByText('Test page: article').waitFor());
-    assert.equal(await popup.locator('.preset').count(), 8, '7 presets + custom');
+    assert.equal(await popup.locator('.preset').count(), 9, '7 presets + tomorrow + custom');
 
     await popup.fill('#note', 'Read after standup');
     const before = Date.now();
@@ -101,6 +101,53 @@ describe('Circle Back', { timeout: 120000 }, () => {
     assert.equal(r.remindAt, future.getTime());
     await popup.close();
     await target.page.close();
+  });
+
+  test('"Tomorrow" schedules the next day at 9 AM, and the time can be changed in Settings', async () => {
+    const tomorrowAt = (h, m) => {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      d.setHours(h, m, 0, 0);
+      return d.getTime();
+    };
+    const target = await openSitePage('tomorrow');
+    const popup = await app.context.newPage();
+    await popup.goto(app.ext(`popup.html?tab=${target.tabId}`));
+    const tile = popup.locator('#preset-tomorrow');
+    assert.equal(await tile.getAttribute('aria-label'), 'Tomorrow at 9 AM');
+    assert.equal(await tile.locator('.preset-unit').textContent(), 'tomorrow');
+
+    await tile.click();
+    await popup.locator('#hud-title').waitFor();
+    assert.equal((await app.reminders())[0].remindAt, tomorrowAt(9, 0));
+
+    // Change the morning time on the Settings page.
+    const settings = await app.context.newPage();
+    await settings.goto(app.ext('options.html'));
+    const input = settings.locator('#morning-time');
+    assert.equal(await input.inputValue(), '09:00');
+    await input.fill('08:30');
+    await input.dispatchEvent('change');
+    await settings.locator('#saved').waitFor();
+    const stored = await app.worker.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+    assert.deepEqual(stored, { morningTime: '08:30' });
+
+    // An emptied field doesn't wipe the setting.
+    await input.fill('');
+    await input.dispatchEvent('change');
+    assert.equal(await input.inputValue(), '08:30');
+
+    // An open popup follows the new setting, and uses it when scheduling.
+    const popup2 = await app.context.newPage();
+    await popup2.goto(app.ext(`popup.html?tab=${target.tabId}`));
+    const tile2 = popup2.locator('#preset-tomorrow');
+    await waitFor(async () => (await tile2.getAttribute('aria-label')) === 'Tomorrow at 8:30 AM', { message: 'tile label' });
+    await tile2.click();
+    await popup2.locator('#hud-title').waitFor();
+    assert.equal((await app.reminders())[0].remindAt, tomorrowAt(8, 30));
+
+    for (const p of [popup, popup2, settings, target.page]) await p.close();
+    await app.worker.evaluate(() => chrome.storage.local.remove('settings'));
   });
 
   test('pages that cannot be reopened are not offered', async () => {
